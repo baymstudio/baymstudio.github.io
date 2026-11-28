@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>baymstudio</title>
+<link rel="icon" href="mark.jpg">
+<meta name="description" content="baymstudio — bağımsız mobil oyun stüdyosu. Android oyunları: Kıyıdaki Sır, Son Fiyat!">
+<style>html{scroll-padding-top:env(safe-area-inset-top,0px)}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Figtree:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: neon logo dünyası — koyu lacivert zemin, camgöbeği→eflatun gradyan tek vurgu; solda yazı, sağda oynanabilir telefon */
+:root{
+  --bg:#0A0E19; --surface:#121829; --ink:#F2F5FF; --muted:#8F98BA; --line:#222A44;
+  --cyan:#22D3EE; --magenta:#E040FB; --on-grad:#0A0E19;
+  --grad:linear-gradient(120deg,var(--cyan),#7C6CFF 50%,var(--magenta));
+  --f-display:"Montserrat",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Figtree",ui-sans-serif,system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--f-body);margin:0;
+  background-image:radial-gradient(60% 50% at 80% 0%,rgba(34,211,238,.12),transparent 70%),radial-gradient(50% 40% at 10% 30%,rgba(224,64,251,.10),transparent 70%);background-repeat:no-repeat}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--f-display);font-weight:800;text-wrap:balance;margin:0;line-height:1.04}
+.label{font:500 12px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+nav .wrap{display:flex;align-items:center;justify-content:space-between;padding-block:18px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 18px/1 var(--f-display);letter-spacing:.06em;text-transform:uppercase}
+.logo img{width:40px;height:40px;border-radius:10px;display:block}
+nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0;font-weight:500}
+nav ul a{text-decoration:none;color:var(--muted)} nav ul a:hover{color:var(--ink)}
+
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center;padding-block:40px 80px}
+.hero h1{font-size:clamp(40px,6.6vw,84px);letter-spacing:-.02em}
+.hero p{font-size:19px;color:var(--muted);max-width:34ch;margin:24px 0 32px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:999px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:var(--surface)}
+.btn.primary{background:var(--grad);color:var(--on-grad);border-color:transparent}
+.btn:hover{transform:translateY(-1px);border-color:var(--cyan)}
+.phone{justify-self:center;width:min(300px,100%);aspect-ratio:9/18;max-width:100%;background:#05070E;border:1px solid var(--line);border-radius:44px;padding:12px;transform:rotate(4deg);
+  box-shadow:-24px 20px 70px -20px rgba(34,211,238,.45),24px 30px 70px -20px rgba(224,64,251,.5)}
+.screen{width:100%;height:100%;border-radius:34px;overflow:hidden;position:relative;background:var(--surface);cursor:pointer}
+.screen canvas{width:100%;height:100%;display:block}
+.hud{position:absolute;inset:18px 18px auto;display:flex;justify-content:space-between;font:500 12px var(--f-mono);color:var(--muted);pointer-events:none}
+.hud b{color:var(--ink)}
+.tap{position:absolute;bottom:24px;left:0;right:0;text-align:center;font:500 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);pointer-events:none}
+
+section{padding-block:72px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:32px}
+.head h2{font-size:clamp(32px,4.4vw,52px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
+.game{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:16px;transition:border-color .2s}
+.game:hover{border-color:#3A4470}
+.art{aspect-ratio:4/3;border-radius:14px;position:relative;overflow:hidden;display:grid;place-items:center}
+.art span{font:800 64px/1 var(--f-display);color:rgba(255,255,255,.95);text-shadow:0 0 24px rgba(255,255,255,.35)}
+.art img{height:100%;width:auto;max-width:100%;object-fit:contain;display:block}
+.art b{z-index:1;position:absolute;top:12px;left:12px;background:rgba(5,7,14,.55);color:#fff;font:500 11px/1 var(--f-mono);padding:6px 8px;border-radius:999px;letter-spacing:.06em}
+.game h3{font-size:22px}
+.game p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.meta{display:flex;gap:12px;font:500 12px var(--f-mono);color:var(--muted);flex-wrap:wrap}
+.stores{display:flex;gap:8px;margin-top:auto}
+.stores a{flex:1;text-align:center;padding:10px;border-radius:12px;font-weight:700;font-size:14px;text-decoration:none;background:var(--bg);border:1px solid var(--line)}
+.stores a:hover{border-color:var(--cyan);color:var(--cyan)}
+.stores a[aria-disabled="true"]{opacity:.4;pointer-events:none}
+.game.soon{background:transparent;border-style:dashed}
+.game.soon .art{background:repeating-linear-gradient(135deg,var(--surface) 0 12px,var(--bg) 12px 24px);border:1px solid var(--line)}
+.game.soon .art span{color:var(--muted);text-shadow:none}
+
+.about .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center}
+.badge{width:min(320px,100%);max-width:100%;aspect-ratio:1;border-radius:28px;overflow:hidden;border:1px solid var(--line);box-shadow:0 0 80px -20px rgba(124,108,255,.6);justify-self:center}
+.badge img{width:100%;height:100%;object-fit:cover;display:block}
+.about h2{font-size:clamp(30px,4vw,48px);margin-bottom:20px}
+.about p{font-size:18px;margin:0 0 16px;max-width:52ch;color:var(--muted)}
+.stats{display:flex;gap:40px;margin-top:28px;flex-wrap:wrap}
+.stats div{font:800 44px/1 var(--f-display);font-variant-numeric:tabular-nums}
+.stats small{display:block;font:500 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;margin-top:8px;color:var(--muted)}
+
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.mail{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 12px 12px 20px;margin-top:24px}
+.mail code{font:500 17px var(--f-mono);flex:1;min-width:0;overflow-wrap:anywhere;user-select:all}
+.mail button{font:700 14px var(--f-body);padding:10px 18px;border-radius:999px;border:0;background:var(--grad);color:var(--on-grad);cursor:pointer}
+details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+details+details{margin-top:12px}
+summary{font-weight:700;cursor:pointer}
+details p{color:var(--muted);font-size:15px;margin:12px 0 0}
+
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:32px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+
+@media (max-width:820px){
+  .hero .wrap,.about .wrap,.contact .wrap{grid-template-columns:1fr}
+  .phone{width:min(260px,100%);transform:none}
+  nav ul{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top"><img src="mark.jpg" alt="">baymstudio</a>
+  <ul><li><a href="#oyunlar">Oyunlar</a></li><li><a href="#hakkinda">Stüdyo</a></li><li><a href="#iletisim">İletişim</a></li></ul>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <div class="label">Games &amp; Development</div>
+    <h1 style="margin-top:16px">Cebine sığan <span class="gt">küçük dünyalar.</span></h1>
+    <p>Tek parmakla oynanan, kısa ama bırakması zor oyunlar yapıyoruz. Google Play'de.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.baymstudio.kiyidakisir" target="_blank" rel="noopener">Kıyıdaki Sır’ı indir</a>
+      <a class="btn" href="#oyunlar">Oyunlar</a>
+    </div>
+  </div>
+  <div class="phone" aria-label="Oynanabilir mini demo: zıplamak için dokun">
+    <div class="screen" id="screen">
+      <canvas id="cv"></canvas>
+      <div class="hud"><span>SKOR <b id="sc">0</b></span><span>EN İYİ <b id="hi">0</b></span></div>
+      <div class="tap" id="tap">dokun ve zıpla</div>
+    </div>
+  </div>
+</div></header>
+
+<section id="oyunlar"><div class="wrap">
+  <div class="head">
+    <h2>Oyunlar</h2>
+    <span class="label">Yenileri yolda</span>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="about" id="hakkinda"><div class="wrap">
+  <div class="badge"><img src="logo.jpg" alt="Baymstudio Gaming logosu"></div>
+  <div>
+    <h2>Kod yazan bir mühendis, <span class="gt">kendi dünyalarını</span> kuruyor.</h2>
+    <p>baymstudio tek kişilik bir stüdyo olarak başladı. Her oyun bir fikirle, bir akşam prototipiyle ve çok sayıda test turuyla doğuyor.</p>
+    <p>Amacımız basit: reklam bombardımanı olmadan, saygılı tasarımla, tekrar tekrar açılan oyunlar.</p>
+    <div class="stats">
+      <div id="st-games">0<small>Yayında oyun</small></div>
+      <div>Android<small>Platform</small></div>
+      <div>2026<small>Kuruluş</small></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="contact" id="iletisim"><div class="wrap">
+  <div>
+    <h2 style="font-size:clamp(32px,4.4vw,52px)">Bir hata mı buldun? Fikrin mi var?</h2>
+    <p style="color:var(--muted);font-size:18px;margin-top:16px">Oyuncu geri bildirimi, basın ve iş birlikleri için yaz.</p>
+    <div class="mail">
+      <code id="mail">baymstudio@gmail.com</code>
+      <button id="copy" type="button">Kopyala</button>
+    </div>
+  </div>
+  <div>
+    <details id="gizlilik"><summary>Gizlilik Politikası</summary>
+      <p>baymstudio oyunları hesap açtırmaz; adını, e-postanı ya da telefon numaranı istemez. Oyun ilerlemen yalnızca cihazında saklanır. Reklam gösteren oyunlarımızda reklam ortaklarımız (Unity LevelPlay, Unity Ads, Google AdMob) reklam göstermek ve ölçmek için cihazın reklam kimliği gibi verileri işleyebilir. Her oyunun ayrıntılı politikası:</p>
+      <p><a href="https://docs.google.com/document/d/e/2PACX-1vShzfYuEvd5M6NNeFrmDbVS-afIjInQC4iKnEbYK7gtTiXMTE4D0z1a0mdvhXKbzBnqR4ou0Sa8FJLu/pub" target="_blank" rel="noopener">Son Fiyat! — Gizlilik Politikası</a></p>
+      <p>Sorular için yukarıdaki adrese yazabilirsin.</p>
+    </details>
+    <details><summary>Veri silme talebi</summary>
+      <p>Hesap veya oyun verilerinin silinmesini istiyorsan, oyun adını ve cihaz bilgisini e-posta ile gönder. Talep 30 gün içinde işlenir.</p>
+    </details>
+    <details><summary>Destek</summary>
+      <p>Satın alma veya ilerleme sorunlarında oyunun sürüm numarasını (Ayarlar ekranında) e-postana ekle.</p>
+    </details>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© 2026 baymstudio</span>
+  <span><a href="#gizlilik">Gizlilik</a> · <a href="#iletisim">İletişim</a></span>
+</div></footer>
+
+<script>
+// ---- OYUN LİSTESİ: kendi oyunlarını buraya yaz ----
+const GAMES = [
+  { name:"Kıyıdaki Sır", tag:"İlk oyunumuz", desc:"baymstudio'nun ilk oyunu. Şimdi Google Play'de.", version:"Android", status:"Yayında", colors:["#0A171D","#16333B"], glyph:"K", img:"kiyidakisir.jpg",
+    play:"https://play.google.com/store/apps/details?id=com.baymstudio.kiyidakisir", ios:"" },
+  { soon:true, name:"Son Fiyat!", tag:"Pazarlık oyunu", desc:"Pazarlık oyunu. Yapım aşamasında, çok yakında geliyor.", colors:["#B83629","#671D14"], img:"sonfiyat.jpg" },
+];
+// ---------------------------------------------------
+
+const grid=document.getElementById('grid');
+grid.innerHTML=GAMES.map(g=>g.soon?`
+  <article class="game soon">
+    ${g.img?`<div class="art" style="background:linear-gradient(180deg,${g.colors[0]},${g.colors[1]})"><b>YAKINDA</b><img src="${g.img}" alt="${g.name} oyun ikonu"></div>`:`<div class="art"><b>YAKINDA</b><span>?</span></div>`}
+    <div><h3>${g.name}</h3><p>${g.desc}</p></div>
+    ${g.tag?`<div class="meta"><span>${g.tag}</span><span>Android</span></div>`:''}
+  </article>`:`
+  <article class="game">
+    <div class="art" style="background:linear-gradient(${g.img?180:135}deg,${g.colors[0]},${g.colors[1]})"><b>${g.status.toUpperCase()}</b>${g.img?`<img src="${g.img}" alt="${g.name} oyun ikonu">`:`<span>${g.glyph}</span>`}</div>
+    <div><h3>${g.name}</h3><p>${g.desc}</p></div>
+    <div class="meta"><span>${g.tag}</span><span>${g.version}</span></div>
+    <div class="stores">
+      ${g.play?`<a href="${g.play}" target="_blank" rel="noopener">Google Play'de indir</a>`:''}
+      ${g.ios?`<a href="${g.ios}" target="_blank" rel="noopener">App Store</a>`:''}
+    </div>
+  </article>`).join('');
+document.getElementById('st-games').firstChild.textContent=GAMES.filter(g=>g.status==="Yayında").length;
+
+document.getElementById('copy').addEventListener('click',async e=>{
+  const t=document.getElementById('mail').textContent;
+  try{await navigator.clipboard.writeText(t);e.target.textContent='Kopyalandı';}
+  catch{const r=document.createRange();r.selectNodeContents(document.getElementById('mail'));const s=getSelection();s.removeAllRanges();s.addRange(r);e.target.textContent='Seçildi';}
+  setTimeout(()=>e.target.textContent='Kopyala',1800);
+});
+
+// ---- Hero mini oyun ----
+(()=>{
+  const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),scr=document.getElementById('screen');
+  const sc=document.getElementById('sc'),hiEl=document.getElementById('hi'),tap=document.getElementById('tap');
+  let W,H,dpr,p,obs,score,hi=0,speed,running=false,t=0;
+  try{hi=+localStorage.getItem('baym-hi')||0}catch{} hiEl.textContent=hi;
+  const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  function size(){dpr=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+  function reset(){p={x:W*.25,y:0,vy:0,r:14};obs=[];score=0;speed=3.2;sc.textContent=0}
+  const ground=()=>H*.72;
+  function jump(){if(!running){running=true;tap.hidden=true;reset();}if(p.y>=-0.5){p.vy=-11}}
+  scr.addEventListener('pointerdown',jump);
+  function step(){
+    t++;
+    if(running){
+      p.vy+=.6;p.y=Math.min(0,p.y+p.vy);if(p.y===0)p.vy=0;
+      if(!obs.length||obs[obs.length-1].x<W-(150+Math.random()*120))obs.push({x:W+20,w:18+Math.random()*14,h:24+Math.random()*30,c:0});
+      obs.forEach(o=>{o.x-=speed;if(!o.c&&o.x+o.w<p.x){o.c=1;score++;sc.textContent=score;speed+=.12}});
+      obs=obs.filter(o=>o.x>-40);
+      const py=ground()+p.y-p.r;
+      for(const o of obs){if(p.x+p.r>o.x&&p.x-p.r<o.x+o.w&&py+p.r>ground()-o.h){running=false;tap.hidden=false;tap.textContent='tekrar dene';if(score>hi){hi=score;hiEl.textContent=hi;try{localStorage.setItem('baym-hi',hi)}catch{}}break}}
+    }
+    draw();requestAnimationFrame(step);
+  }
+  function draw(){
+    const ink=css('--ink'),cy=css('--cyan'),mg=css('--magenta'),line=css('--line');
+    ctx.clearRect(0,0,W,H);
+    ctx.save();ctx.shadowColor=mg;ctx.shadowBlur=30;ctx.fillStyle=mg;ctx.beginPath();ctx.arc(W*.75,H*.22,22,0,7);ctx.fill();ctx.restore();
+    ctx.strokeStyle=line;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,ground());ctx.lineTo(W,ground());ctx.stroke();
+    ctx.fillStyle='#3A4470';obs.forEach(o=>{ctx.beginPath();ctx.roundRect(o.x,ground()-o.h,o.w,o.h,5);ctx.fill()});
+    const bob=running?0:Math.sin(t/12)*4;
+    ctx.save();ctx.shadowColor=cy;ctx.shadowBlur=20;ctx.fillStyle=cy;ctx.beginPath();ctx.arc(p.x,ground()+p.y-p.r+bob,p.r,0,7);ctx.fill();ctx.restore();
+  }
+  size();reset();addEventListener('resize',()=>{size();if(!running)reset()});step();
+})();
+</script>
+
+</body></html>
