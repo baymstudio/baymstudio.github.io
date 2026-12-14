@@ -201,6 +201,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <script>
 // ---- OYUN LİSTESİ: kendi oyunlarını buraya yaz (tr = Türkçe, en = English) ----
 const GAMES = [
+  { name:"ASHBLADE", soon:true, img:"ashblade.jpg", colors:["#1B1F2A","#0B0D12"],
+    tag:{tr:"Yakında", en:"Coming soon"},
+    desc:{tr:"Demir kalelerde koş, muhafızları kes, demircide efsanevi bıçaklar döv. Gölge ninja aksiyon oyunu çok yakında Google Play'de.", en:"Run through iron fortresses, slash the guards and forge legendary blades. A shadow-ninja action runner, coming soon to Google Play."},
+    play:"", ios:"" },
   { name:"Son Fiyat!", live:true, img:"sonfiyat.jpg", colors:["#B83629","#671D14"],
     tag:{tr:"Yeni oyun", en:"New game"},
     desc:{tr:"Kapalıçarşı'da dükkânını aç, 9 çetin müşteriyle pazarlık et, son fiyatı sen söyle. Şimdi Google Play'de, ücretsiz.", en:"Open your shop in the Grand Bazaar, haggle with 9 tough customers and name the final price. Out now on Google Play, free."},
@@ -228,7 +232,7 @@ const T = {
     "contact.copy":"Kopyala","contact.copied":"Kopyalandı","contact.selected":"Seçildi",
     "contact.ig":"Yeni oyunlar ve duyurular için Instagram'da takip et",
     "privacy.title":"Gizlilik Politikası",
-    "privacy.text":'baymstudio kendi sunucularında kişisel veri saklamaz. Oyun ilerlemen yalnızca cihazında tutulur. Reklamlar Unity LevelPlay aracılığıyla Google AdMob, Unity Ads ve ironSource Ads tarafından gösterilir; bu servisler reklam kimliği ve cihaz bilgisi gibi verileri işleyebilir. Son Fiyat! ayrıca oyunu iyileştirmek için Google Firebase ile anonim kullanım ve çökme verileri toplar. <a href="https://docs.google.com/document/d/e/2PACX-1vShzfYuEvd5M6NNeFrmDbVS-afIjInQC4iKnEbYK7gtTiXMTE4D0z1a0mdvhXKbzBnqR4ou0Sa8FJLu/pub" target="_blank" rel="noopener">Son Fiyat! gizlilik politikası</a> · <a href="kiyidaki-sir-gizlilik.html">Kıyıdaki Sır gizlilik politikası</a>',
+    "privacy.text":'baymstudio kendi sunucularında kişisel veri saklamaz. Oyun ilerlemen yalnızca cihazında tutulur. Reklamlar Unity LevelPlay aracılığıyla Google AdMob, Unity Ads ve ironSource Ads tarafından gösterilir; bu servisler reklam kimliği ve cihaz bilgisi gibi verileri işleyebilir. Son Fiyat! ayrıca oyunu iyileştirmek için Google Firebase ile anonim kullanım ve çökme verileri toplar. <a href="https://docs.google.com/document/d/e/2PACX-1vShzfYuEvd5M6NNeFrmDbVS-afIjInQC4iKnEbYK7gtTiXMTE4D0z1a0mdvhXKbzBnqR4ou0Sa8FJLu/pub" target="_blank" rel="noopener">Son Fiyat! gizlilik politikası</a> · <a href="kiyidaki-sir-gizlilik.html">Kıyıdaki Sır gizlilik politikası</a> · <a href="ashblade-gizlilik.html">ASHBLADE gizlilik politikası</a>',
     "delete.title":"Veri silme talebi",
     "delete.text":"Kendi sunucularımızda hesap veya kişisel veri tutmuyoruz; oyunu kaldırdığında cihazındaki veriler silinir. Kişisel reklam tercihini oyunda AYARLAR › KİŞİSEL REKLAM bölümünden, reklam kimliğini Android Ayarlar › Google › Reklamlar bölümünden değiştirebilirsin. Soruların için e-posta gönder, 30 gün içinde yanıtlarız.",
     "support.title":"Destek",
@@ -250,7 +254,7 @@ const T = {
     "contact.copy":"Copy","contact.copied":"Copied","contact.selected":"Selected",
     "contact.ig":"Follow us on Instagram for new games and announcements",
     "privacy.title":"Privacy Policy",
-    "privacy.text":'baymstudio does not store personal data on its own servers. Your game progress stays on your device. Ads are served through Unity LevelPlay by Google AdMob, Unity Ads and ironSource Ads, which may process data such as your advertising ID and device information. Final Offer! also collects anonymous usage and crash data with Google Firebase to improve the game. <a href="https://docs.google.com/document/d/e/2PACX-1vShzfYuEvd5M6NNeFrmDbVS-afIjInQC4iKnEbYK7gtTiXMTE4D0z1a0mdvhXKbzBnqR4ou0Sa8FJLu/pub" target="_blank" rel="noopener">Final Offer! privacy policy</a> · <a href="kiyidaki-sir-gizlilik.html#en">Kıyıdaki Sır privacy policy</a>',
+    "privacy.text":'baymstudio does not store personal data on its own servers. Your game progress stays on your device. Ads are served through Unity LevelPlay by Google AdMob, Unity Ads and ironSource Ads, which may process data such as your advertising ID and device information. Final Offer! also collects anonymous usage and crash data with Google Firebase to improve the game. <a href="https://docs.google.com/document/d/e/2PACX-1vShzfYuEvd5M6NNeFrmDbVS-afIjInQC4iKnEbYK7gtTiXMTE4D0z1a0mdvhXKbzBnqR4ou0Sa8FJLu/pub" target="_blank" rel="noopener">Final Offer! privacy policy</a> · <a href="kiyidaki-sir-gizlilik.html#en">Kıyıdaki Sır privacy policy</a> · <a href="ashblade-gizlilik.html#en">ASHBLADE privacy policy</a>',
     "delete.title":"Data deletion request",
     "delete.text":"We do not keep accounts or personal data on our own servers; uninstalling a game removes its data from your device. Change your ad choice in the game under SETTINGS › PERSONALIZED ADS, and your advertising ID in Android Settings › Google › Ads. Email us with any questions and we will reply within 30 days.",
     "support.title":"Support",
